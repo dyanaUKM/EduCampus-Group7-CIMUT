@@ -1,0 +1,84 @@
+# EduCampus custom SAST ruleset — Group 7 CIMUT (TTTN3133, Case Study 3).
+# Detects the six EduCampus flaws in the Java Servlet source. Runs on the
+# official Semgrep engine:
+#
+#     semgrep --config educampus-java.yaml src/main/java
+#
+# The application is a single build whose behaviour is gated by a session
+# "mode" attribute (secure / vulnerable). These rules flag the vulnerable-mode
+# code paths; the matching secure branch beside each one implements the fix.
+rules:
+  - id: edu-hardcoded-db-credentials
+    languages: [java]
+    severity: ERROR
+    message: >
+      Hard-coded database credential embedded in source (CWE-798). Load
+      credentials from environment variables or a secrets manager instead.
+    metadata: {owasp: "A07:2021", cwe: "CWE-798", topic: "C9,C11", flaw: 6}
+    patterns:
+      - pattern-regex: '"(demo_admin|DemoPassword123)"'
+
+  - id: edu-stored-xss-raw-render
+    languages: [java]
+    severity: ERROR
+    message: >
+      Attacker-controlled forum input triggers an injected client-side script
+      (Stored XSS, CWE-79). Encode all stored values with an HTML encoder at
+      output and never inject a script tag from request-derived state.
+    metadata: {owasp: "A03:2021", cwe: "CWE-79", topic: "C5", flaw: 1}
+    patterns:
+      - pattern-regex: 'static/xss-demo\.js'
+
+  - id: edu-sqli-allowlist-bypass
+    languages: [java]
+    severity: ERROR
+    message: >
+      Vulnerable branch honours an injected course code (… OR 1=1) and bypasses
+      the allow-list (SQL Injection, CWE-89). Validate against a fixed allow-list
+      and use only bound parameters.
+    metadata: {owasp: "A03:2021", cwe: "CWE-89", topic: "C4", flaw: 5}
+    patterns:
+      - pattern-regex: '"TTTK2113 OR 1=1"'
+
+  - id: edu-stacktrace-to-client
+    languages: [java]
+    severity: ERROR
+    message: >
+      Internal exception detail (NumberFormatException / HTTP 500) returned to
+      the client (Information Disclosure, CWE-209). Return a generic error and
+      log the detail server-side only.
+    metadata: {owasp: "A05:2021", cwe: "CWE-209", topic: "C7", flaw: 4}
+    patterns:
+      - pattern-regex: 'message\s*=\s*"Simulated Stack Trace Disclosure'
+
+  - id: edu-session-no-expiry
+    languages: [java]
+    severity: WARNING
+    message: >
+      Vulnerable mode sets an unlimited idle timeout (-1) and skips session-ID
+      regeneration (Session Fixation / Insufficient Expiry, CWE-384/613).
+      Regenerate the ID on login and set a finite idle timeout.
+    metadata: {owasp: "A07:2021", cwe: "CWE-384,613", topic: "C6", flaw: 2}
+    patterns:
+      - pattern-regex: '\?\s*60\s*:\s*-\s*1'
+
+  - id: edu-log-forging
+    languages: [java]
+    severity: WARNING
+    message: >
+      Unsanitised request value concatenated into the audit log (Log Forging,
+      CWE-117). Serialise log records (JSON) and escape control characters.
+    metadata: {owasp: "A09:2021", cwe: "CWE-117", topic: "C7", flaw: 4}
+    patterns:
+      - pattern-regex: 'event\s*\+\s*": "\s*\+\s*detail'
+
+  - id: edu-unrestricted-file-upload
+    languages: [java]
+    severity: WARNING
+    message: >
+      Upload validation (extension + magic bytes) is gated on secure mode;
+      vulnerable mode stores an unverified file (Unrestricted Upload, CWE-434).
+      Always validate type and content regardless of mode.
+    metadata: {owasp: "A04:2021", cwe: "CWE-434", topic: "C8", flaw: 3}
+    patterns:
+      - pattern-regex: '\(\s*safe\s*\?\s*"\.pdf"\s*:\s*"\.bin"\s*\)'

@@ -1,0 +1,114 @@
+semgrep-core exited with 1!
+Configuration is invalid - found 2 configuration error(s), and 0 rule(s).
+[ERROR] WARNING: unable to find a config; path `sast\educampus-java.yaml` does not exist
+[ERROR] Error while running rules: 
+                    You are seeing this because the engine was killed.
+
+                    The most common reason this happens is because it used too much memory.
+                    If your repo is large (~10k files or more), you have three options:
+                    1. Increase the amount of memory available to semgrep
+                    2. Reduce the number of jobs semgrep runs with via `-j <jobs>`.
+                    3. Scan the repo in parts (contact us for help)
+
+                    Otherwise, it is likely that semgrep is hitting the limit on only some
+                    files. In this case, you can try to set the limit on the amount of memory
+                    semgrep can use on each file with `--max-memory <memory>`. We recommend
+                    lowering this to a limit 70% of the available memory. For CI runs with
+                    interfile analysis, the default max-memory is 5000MB. Without, the default
+                    is unlimited.
+
+                    If you have tried all these steps and still are seeing this error, please
+                    contact us.
+
+                       Error: semgrep-core exited with unexpected output
+                    
+UnixExit(1):
+File "OSS/src/target/Target.ml", line 102, characters 2-8: Assertion failed
+Raised at Target.mk_unfilterable_target in file "OSS/src/target/Target.ml", line 102, characters 2-51
+Called from Check_rule.semgrep_check.(fun) in file "OSS/src/metachecking/Check_rule.ml" (inlined), line 273, characters 8-66
+Called from Stdlib__List.map in file "list.ml" (inlined), line 85, characters 15-19
+Called from Check_rule.semgrep_check in file "OSS/src/metachecking/Check_rule.ml", lines 271-273, characters 4-67
+Called from Check_rule.run_checks in file "OSS/src/metachecking/Check_rule.ml", line 312, characters 31-61
+Called from Check_rule.check_files in file "OSS/src/metachecking/Check_rule.ml", line 340, characters 26-50
+Called from Eio_windows__Sched.with_op in file "lib_eio_windows/sched.ml", line 316, characters 8-12
+Re-raised at Eio_windows__Sched.with_op in file "lib_eio_windows/sched.ml", line 322, characters 4-12
+Called from Eio_windows__Sched.run.(fun) in file "lib_eio_windows/sched.ml", line 381, characters 29-47
+Called from Eio_unix__Thread_pool.run in file "lib_eio/unix/thread_pool.ml", line 108, characters 8-13
+Re-raised at Eio_unix__Thread_pool.run in file "lib_eio/unix/thread_pool.ml", line 113, characters 4-39
+Re-raised at Eio_windows__Sched.run.fork.(fun) in file "lib_eio_windows/sched.ml", line 337, characters 12-76
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Eio_windows__Sched.run in file "lib_eio_windows/sched.ml", lines 376-383, characters 4-9
+Called from Eio_windows__Sched.with_sched in file "lib_eio_windows/sched.ml", line 256, characters 8-12
+Re-raised at Eio_windows__Sched.with_sched in file "lib_eio_windows/sched.ml", line 261, characters 4-39
+Called from Logs_.with_level.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), line 299, characters 6-13
+Called from Stdlib__Fun.protect in file "fun.ml" (inlined), line 34, characters 8-15
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_level in file "OSS/libs/commons/Logs_.ml", lines 295-304, characters 2-53
+Re-raised at Stdlib__Fun.protect in file "fun.ml" (inlined), line 39, characters 6-52
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_level in file "OSS/libs/commons/Logs_.ml", lines 295-304, characters 2-53
+Re-raised at Logs_.with_level in file "OSS/libs/commons/Logs_.ml", lines 295-304, characters 2-53
+Called from Logs_.with_setup.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), line 388, characters 6-73
+Called from Logs_.with_reporter.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), line 311, characters 6-13
+Called from Stdlib__Fun.protect in file "fun.ml" (inlined), line 34, characters 8-15
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_reporter in file "OSS/libs/commons/Logs_.ml" (inlined), lines 308-312, characters 2-47
+Called from Logs_.with_setup.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), lines 387-388, characters 2-74
+Called from Logs_.with_style_renderer.(fun) in file "OSS/libs/commons/Logs_.ml", line 256, characters 6-13
+Re-raised at Stdlib__Fun.protect in file "fun.ml" (inlined), line 39, characters 6-52
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_reporter in file "OSS/libs/commons/Logs_.ml" (inlined), lines 308-312, characters 2-47
+Called from Logs_.with_setup.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), lines 387-388, characters 2-74
+Called from Logs_.with_style_renderer.(fun) in file "OSS/libs/commons/Logs_.ml", line 256, characters 6-13
+Re-raised at Logs_.with_reporter in file "OSS/libs/commons/Logs_.ml" (inlined), lines 308-312, characters 2-47
+Called from Logs_.with_setup.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), lines 387-388, characters 2-74
+Called from Logs_.with_style_renderer.(fun) in file "OSS/libs/commons/Logs_.ml", line 256, characters 6-13
+Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
+Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
+Called from Common.protect in file "OSS/libs/commons/Common.ml", line 53, characters 6-31
+Called from Stdlib__Fun.protect in file "fun.ml" (inlined), line 34, characters 8-15
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Console.with_highlight_setting in file "OSS/libs/commons/Console.ml", lines 111-113, characters 2-34
+Re-raised at Stdlib__Fun.protect in file "fun.ml" (inlined), line 39, characters 6-52
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Console.with_highlight_setting in file "OSS/libs/commons/Console.ml", lines 111-113, characters 2-34
+Re-raised at Console.with_highlight_setting in file "OSS/libs/commons/Console.ml", lines 111-113, characters 2-34
+Called from Logs_.with_level.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), line 299, characters 6-13
+Called from Stdlib__Fun.protect in file "fun.ml" (inlined), line 34, characters 8-15
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_level in file "OSS/libs/commons/Logs_.ml" (inlined), lines 295-304, characters 2-53
+Called from Logs_.with_basic_setup.(fun) in file "OSS/libs/commons/Logs_.ml", line 320, characters 50-71
+Re-raised at Stdlib__Fun.protect in file "fun.ml" (inlined), line 39, characters 6-52
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_level in file "OSS/libs/commons/Logs_.ml" (inlined), lines 295-304, characters 2-53
+Called from Logs_.with_basic_setup.(fun) in file "OSS/libs/commons/Logs_.ml", line 320, characters 50-71
+Re-raised at Logs_.with_level in file "OSS/libs/commons/Logs_.ml" (inlined), lines 295-304, characters 2-53
+Called from Logs_.with_basic_setup.(fun) in file "OSS/libs/commons/Logs_.ml", line 320, characters 50-71
+Called from Logs_.with_reporter.(fun) in file "OSS/libs/commons/Logs_.ml" (inlined), line 311, characters 6-13
+Called from Stdlib__Fun.protect in file "fun.ml" (inlined), line 34, characters 8-15
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_reporter in file "OSS/libs/commons/Logs_.ml" (inlined), lines 308-312, characters 2-47
+Called from Logs_.with_basic_setup in file "OSS/libs/commons/Logs_.ml", lines 318-320, characters 2-72
+Re-raised at Stdlib__Fun.protect in file "fun.ml" (inlined), line 39, characters 6-52
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Logs_.with_reporter in file "OSS/libs/commons/Logs_.ml" (inlined), lines 308-312, characters 2-47
+Called from Logs_.with_basic_setup in file "OSS/libs/commons/Logs_.ml", lines 318-320, characters 2-72
+Re-raised at Logs_.with_reporter in file "OSS/libs/commons/Logs_.ml" (inlined), lines 308-312, characters 2-47
+Called from Logs_.with_basic_setup in file "OSS/libs/commons/Logs_.ml", lines 318-320, characters 2-72
+Called from UCommon.main_boilerplate.(fun) in file "OSS/libs/commons/UCommon.ml", line 120, characters 20-24
+Called from UCommon.pp_do_in_zero_box in file "OSS/libs/commons/UCommon.ml" (inlined), line 59, characters 2-6
+Called from UCommon.main_boilerplate.(fun) in file "OSS/libs/commons/UCommon.ml", lines 119-126, characters 12-58
+Called from Stdlib__Fun.protect in file "fun.ml" (inlined), line 34, characters 8-15
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Common.finalize in file "OSS/libs/commons/Common.ml" (inlined), line 146, characters 7-33
+Called from UCommon.main_boilerplate.(fun) in file "OSS/libs/commons/UCommon.ml", lines 117-130, characters 8-37
+Re-raised at Stdlib__Fun.protect in file "fun.ml" (inlined), line 39, characters 6-52
+Called from Common.protect in file "OSS/libs/commons/Common.ml" (inlined), line 53, characters 6-31
+Called from Common.finalize in file "OSS/libs/commons/Common.ml" (inlined), line 146, characters 7-33
+Called from UCommon.main_boilerplate.(fun) in file "OSS/libs/commons/UCommon.ml", lines 117-130, characters 8-37
+Re-raised at Common.finalize in file "OSS/libs/commons/Common.ml" (inlined), line 146, characters 7-33
+Called from UCommon.main_boilerplate.(fun) in file "OSS/libs/commons/UCommon.ml", lines 117-130, characters 8-37
+Called from UCommon.exn_to_real_unixexit in file "OSS/libs/commons/UCommon.ml", line 43, characters 6-10
+
+

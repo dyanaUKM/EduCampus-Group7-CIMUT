@@ -1,0 +1,86 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 9 files tracked by git with 7 Code rules:
+  Scanning 5 files with 7 java rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 10 (10 blocking)
+ • Rules run: 7
+ • Targets scanned: 5
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Files larger than  files 1.0 MB: 1
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 7 rules on 5 files: 10 findings.
+                    
+                    
+┌──────────────────┐
+│ 10 Code Findings │
+└──────────────────┘
+                                            
+    src\main\java\educampus\DBConnector.java
+   ❯❯❱ sast.edu-hardcoded-db-credentials
+          ❰❰ Blocking ❱❱
+          Hard-coded database credential embedded in source (CWE-798). Load credentials from environment
+          variables or a secrets manager instead.                                                       
+                                                                                                        
+           35┆ String demoUsername = "demo_admin";
+            ⋮┆----------------------------------------
+           36┆ String demoPassword = "DemoPassword123";
+                                              
+    src\main\java\educampus\PortalServlet.java
+    ❯❱ sast.edu-log-forging
+          ❰❰ Blocking ❱❱
+          Unsanitised request value concatenated into the audit log (Log Forging, CWE-117). Serialise log
+          records (JSON) and escape control characters.                                                  
+                                                                                                         
+          118┆ content = event + ": " + detail + "\n";
+   
+    ❯❱ sast.edu-session-no-expiry
+          ❰❰ Blocking ❱❱
+          Vulnerable mode sets an unlimited idle timeout (-1) and skips session-ID regeneration (Session
+          Fixation / Insufficient Expiry, CWE-384/613). Regenerate the ID on login and set a finite idle
+          timeout.                                                                                      
+                                                                                                        
+          348┆ target.equals("secure") ? 60 : -1
+            ⋮┆----------------------------------------
+          362┆ safe ? 60 : -1
+            ⋮┆----------------------------------------
+          414┆ safe ? 60 : -1
+   
+   ❯❯❱ sast.edu-stored-xss-raw-render
+          ❰❰ Blocking ❱❱
+          Attacker-controlled forum input triggers an injected client-side script (Stored XSS, CWE-79). Encode
+          all stored values with an HTML encoder at output and never inject a script tag from request-derived 
+          state.                                                                                              
+                                                                                                              
+          616┆ + "/static/xss-demo.js'></script>";
+   
+    ❯❱ sast.edu-unrestricted-file-upload
+          ❰❰ Blocking ❱❱
+          Upload validation (extension + magic bytes) is gated on secure mode; vulnerable mode stores an      
+          unverified file (Unrestricted Upload, CWE-434). Always validate type and content regardless of mode.
+                                                                                                              
+          679┆ String stored = UUID.randomUUID() + (safe ? ".pdf" : ".bin");
+   
+   ❯❯❱ sast.edu-sqli-allowlist-bypass
+          ❰❰ Blocking ❱❱
+          Vulnerable branch honours an injected course code (â€¦ OR 1=1) and bypasses the allow-list (SQL
+          Injection, CWE-89). Validate against a fixed allow-list and use only bound parameters.         
+                                                                                                         
+          765┆ "TTTK2113 OR 1=1"
+   
+   ❯❯❱ sast.edu-stacktrace-to-client
+          ❰❰ Blocking ❱❱
+          Internal exception detail (NumberFormatException / HTTP 500) returned to the client (Information
+          Disclosure, CWE-209). Return a generic error and log the detail server-side only.               
+                                                                                                          
+          883┆ message = "Simulated Stack Trace Disclosure: "
+
